@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التنبؤ بأمراض الثدي</title>
+    <link rel="shortcut icon" href="../static/logo.jpg" type="image/x-icon">
+    <style>
+        /* (CSS) للتصميم والتجاوبية */
+        :root {
+            --primary-color: #a30030; /* لون أحمر داكن للشعار والأزرار */
+            --secondary-color: #f4f4f9; /* لون الخلفية الفاتح */
+            --text-color: #333;
+            --font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* تنسيق العنوان والشعار (Logo) */
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        /* تنسيق الحاوية الرئيسية */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        /* تنسيق النموذج (Form) */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #a30030;
+            font-size: 17px;
+        }
+
+        .form-group p {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555555e5;
+            font-size: 15px;
+        }
+
+        .form-group input {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* لضمان عدم تجاوز العرض المحدد */
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* تنسيق زر الإرسال */
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #830025; /* لون أغمق عند المرور */
+        }
+
+        /* تنسيق منطقة النتيجة */
+        .result-area {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            min-height: 50px;
+            /* إضافة هامش علوي لضمان عدم اختفاء العنوان عند التمرير إليه */
+            scroll-margin-top: 20px; 
+        }
+
+        .result-area p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* التجاوبية (Responsive) - تعديل طفيف للأجهزة الصغيرة جدًا */
+        @media (max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+            .header h2 {
+                font-size: 20px;
+            }
+            .logo {
+                font-size: 20px;
+            }
+            .form-grid {
+                 /* في الأجهزة الصغيرة تصبح الأعمدة فوق بعضها */
+                grid-template-columns: 1fr; 
+            }
+            .form-group input {
+                width: 100%; /* توسيع المدخلات لتملأ العرض */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="../static/logo.jpg" alt="logo-icon" style="width: 60px; border-radius: 30%; margin: 20px;">
+        <h2 class="logo">نظام التنبؤ بأمراض الثدي</h2>
+    </div>
+
+    <div class="container">
+        <h1>إدخل البيانات للتحليل</h1>
+
+        <form id="prediction-form" action="/analysis" method="post">
+            <div class="form-grid">
+                
+                <div class="form-group">
+                    <label for="Clump_Thickness">سماكة التكتل (1-10)</label>
+                    <p>درجة تكتل الخلايا. القيم العالية قد تشير إلى تكتلات غير طبيعية.</p>
+                    <input type="number" id="Clump_Thickness" name="Clump_Thickness" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Uniformity_of_Cell_Size">انتظام حجم الخلية (1-10)</label>
+                    <p>مدى تباين حجم الخلايا. الخلايا ذات الحجم غير المنتظم قد تكون مؤشر خطر.</p>
+                    <input type="number" id="Uniformity_of_Cell_Size" name="Uniformity_of_Cell_Size" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Uniformity_of_Cell_Shape">انتظام شكل الخلية (1-10)</label>
+                    <p>مدى تباين شكل الخلايا. الخلايا الطبيعية تكون موحدة الشكل.</p>
+                    <input type="number" id="Uniformity_of_Cell_Shape" name="Uniformity_of_Cell_Shape" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Marginal_Adhesion">التصاق الحافة (1-10)</label>
+                    <p>ميل الخلايا للالتصاق ببعضها. القيم المرتفعة قد تعني ضعف الالتصاق.</p>
+                    <input type="number" id="Marginal_Adhesion" name="Marginal_Adhesion" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Single_Epithelial_Cell_Size">حجم الخلية الظهارية الواحدة (1-10)</label>
+                    <p>مدى تباين حجم الخلايا الظهارية. القيم العالية قد تشير إلى نمو غير طبيعي.</p>
+                    <input type="number" id="Single_Epithelial_Cell_Size" name="Single_Epithelial_Cell_Size" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Bare_Nuclei">الأنوية العارية (1-10)</label>
+                    <p>عدد الانوية التي يحيط بها سيتوبلازم. قد تكون مؤشر على الورم.</p>
+                    <input type="number" id="Bare_Nuclei" name="Bare_Nuclei" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Bland_Chromatin">الكروماتين الأبله (1-10)</label>
+                    <p>مدى انتظام الكروماتين في نواة الخلية. الكروماتين غير المنتظم علامة على الورم.</p>
+                    <input type="number" id="Bland_Chromatin" name="Bland_Chromatin" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Normal_Nucleoli">النُويّات الطبيعية (1-10)</label>
+                    <p>حجم النويات داخل نواة الخلية. الكبيرة والمتباينة قد تشير الى الورم.</p>
+                    <input type="number" id="Normal_Nucleoli" name="Normal_Nucleoli" min="1" max="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="Mitoses">الانقسامات الخلوية (1-10)</label>
+                    <p>عدد الخلايا المنقسمة. معدل الانقسام العالي قد يكون مؤشر على نمو غير طبيعي.</p>
+                    <input type="number" id="Mitoses" name="Mitoses" min="1" max="10" required >
+                </div>
+
+            </div>
+            
+            <button type="submit" class="submit-button" id="predict-button">إجراء التنبؤ</button>
+        </form>
+
+        <div class="result-area" id="results-section">
+            <p>قم بإدخال البيانات واضغط على زر "إجراء التنبؤ".</p>
+        </div>
+
+    </div>
+
+    <!-- كود JavaScript لمنع تحديث الصفحة وإرسال البيانات عبر AJAX وإضافة الوظائف الجديدة -->
+    <script>
+        // الحصول على العناصر الضرورية
+        const form = document.getElementById('prediction-form');
+        const resultsSection = document.getElementById('results-section');
+        const predictButton = document.getElementById('predict-button');
+
+        // دالة لإرسال البيانات عبر AJAX
+        async function sendPredictionRequest(event) {
+            // 1. منع السلوك الافتراضي لإرسال النموذج
+            event.preventDefault();
+
+            // 2. تجميع بيانات النموذج
+            const formData = new FormData(form);
+            const data = new URLSearchParams(formData).toString();
+            
+            // تغيير حالة الزر أثناء المعالجة
+            predictButton.disabled = true;
+            predictButton.textContent = 'جاري التحليل...';
+            
+            try {
+                // 3. إرسال البيانات باستخدام Fetch API
+                const response = await fetch('/analysis', {
+                    method: 'POST',
+                    body: data, 
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    }
+                });
+
+                // التأكد من أن الاستجابة ناجحة
+                if (!response.ok) {
+                    // إذا كان الخادم رد بخطأ (مثل 400 أو 500)
+                    const errorJson = await response.json();
+                    throw new Error(errorJson.prediction_text || 'فشل الاتصال بالخادم.');
+                }
+
+                const result = await response.json();
+                
+                // 4. تحديث منطقة النتائج
+                let resultText = result.prediction_text || "لم يتم الحصول على نتيجة.";
+                let isMalignant = resultText.includes('خبيثة');
+                let color = isMalignant ? '#a30030' : '#008000';
+                let bgColor = isMalignant ? 'rgba(255, 0, 0, 0.1)' : 'rgba(0, 128, 0, 0.1)'; 
+
+                resultsSection.innerHTML = `
+                    <p style="color: ${color}; background-color: ${bgColor}; padding: 10px; border-radius: 5px;">${resultText}</p>
+                `;
+
+                // 5. الوظيفة الجديدة 1: تصفير حقول النموذج بعد النجاح
+                form.reset(); 
+
+                // 6. الوظيفة الجديدة 2: النزول إلى منطقة النتائج
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('حدث خطأ في الإرسال:', error);
+                resultsSection.innerHTML = `<p style="color: #ff0000; background-color: rgba(255, 0, 0, 0.1); padding: 10px; border-radius: 5px;">حدث خطأ: ${error.message}</p>`;
+                
+            } finally {
+                // إعادة تفعيل الزر في كل الأحوال
+                predictButton.disabled = false;
+                predictButton.textContent = 'إجراء التنبؤ';
+            }
+        }
+
+        // إضافة معالج حدث عند إرسال النموذج
+        form.addEventListener('submit', sendPredictionRequest);
+    </script>
+</body>
+</html>
